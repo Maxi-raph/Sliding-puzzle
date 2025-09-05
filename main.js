@@ -20,6 +20,26 @@ let timeLeft = 5 * 60;
 let gameStart = false
 let countdown = null
 
+tiles.forEach(tile =>{
+   let id = parseInt(tile.dataset.id) 
+   unsolvedArr.push(id)
+  tile.addEventListener('click',(e)=>{
+    if(!gameStart)return
+    if (lastClicked) {
+      lastClicked.classList.remove('clicked')
+    }
+    tile.classList.add('clicked')
+    lastClicked = e.target
+    testTile = parseInt(e.target.dataset.id)
+      swapTiles(testTile)
+      if (swapDone == true) {
+        updateBoard()
+      }
+      checkWin()
+  })
+})
+
+
 startBtn.addEventListener ('click',()=>{
   gameStart = true
   endScreen.style.display = 'none'
@@ -38,25 +58,6 @@ startBtn.addEventListener ('click',()=>{
 })
 clearInterval(countdown);
 countdown = setInterval(runTimer, 1000);
-})
-
-tiles.forEach(tile =>{
-   let id = parseInt(tile.dataset.id) 
-   unsolvedArr.push(id)
-  tile.addEventListener('click',(e)=>{
-    if(!gameStart)return
-    if (lastClicked) {
-      lastClicked.classList.remove('clicked')
-    }
-    tile.classList.add('clicked')
-    lastClicked = e.target
-    testTile = parseInt(e.target.dataset.id)
-      swapTiles(testTile)
-      if (swapDone == true) {
-        updateBoard()
-      }
-      checkWin()
-  })
 })
 
 
@@ -105,11 +106,11 @@ function swapTiles(tile) {
   let empty = 0
   let row = chunk.findIndex(a => a.includes(tile))
 let col = chunk[row].indexOf(tile)
-chunk[row].forEach((a, i) => {
+chunk[row].forEach((r, i) => {
   if (swapDone) {
     return;
   }
-  if (a == empty) {
+  if (r == empty) {
     if (chunk[row][i - 1] == tile) {
       [chunk[row][i - 1], chunk[row][i]] = [chunk[row][i], chunk[row][i - 1]]
       swapDone = true
